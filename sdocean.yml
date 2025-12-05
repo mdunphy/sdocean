@@ -1,0 +1,21 @@
+# conda env create -f sdocean.yml
+name: sdocean
+channels:
+  - conda-forge
+dependencies:
+  - cartopy
+  - cmocean
+  - gpy
+  - gsl
+  - h5py
+  - ipython
+  - matplotlib<3.7
+  - netCDF4
+  - numpy
+  - pip
+  - pyproj
+  - python==3.11
+  - pyyaml
+  - scikit-learn
+  - scipy
+  - tqdm

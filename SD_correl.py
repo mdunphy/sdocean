@@ -1,9 +1,15 @@
+#!/usr/bin/env python
+# This is very rough code to estimate horizontal correlation length scale
+# It could use some tweaking to be reliable
+# Further we could switch to fitting a squared exponential to get the length scale instead of finding the exp(-1) point
+# But we probably don't need it for the GPy; this mostly gives us an order of magnitude estimate
 import matplotlib.pyplot as plt
-import os
 import netCDF4 as nc
 import numpy as np
+import os
 from glob import glob
-from pyproj import Proj, Transformer
+
+from utils import *
 
 nep36path='/home/mid002/SD/dfo/SD-Ocean/Training/models/NEP36-CanOE'
 
@@ -106,7 +112,7 @@ with nc.Dataset(files[0]) as ncf:
     lat=ncf['lat'][:]
     dep=ncf['depth'][:]
 
-x, y = proj(lon, lat)  # project to x,y in meters
+x, y = ll2xy(lon, lat)
 nz=len(dep)
 print("N=",len(x))
 
